@@ -1,0 +1,15 @@
+{
+  "name": "aurix-ai-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.37.0"
+  }
+}

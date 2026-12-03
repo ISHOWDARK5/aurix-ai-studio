@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10101d"><title>AURIX AI STUDIO</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">✦</span><span>AURIX <small>AI STUDIO</small></span></div>
+    <button class="new-chat" id="newChat">＋ New creation</button>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active">✧ AI Builder</button><button class="nav" id="pluginInfo">▣ Roblox Studio plugin</button>
+    <div class="side-bottom"><div class="user-dot">A</div><div><b id="sideUser">Guest</b><small id="sidePlan">Not signed in</small></div></div>
+  </aside>
+  <main class="main">
+    <header><button class="mobile-brand" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> AI Builder</div>
+      <div class="header-right"><div class="credits">◈ <b id="creditCount">—</b> credits</div><button class="outline" id="signOut" hidden>Sign out</button></div>
+    </header>
+    <section class="content">
+      <div class="welcome"><div class="eyebrow">ROBLOX CREATION, REIMAGINED</div><h1>What will you <span>create</span> today?</h1><p>Describe your idea. AURIX helps you plan and build your next Roblox experience.</p></div>
+      <section class="auth-card" id="authCard">
+        <div class="auth-tabs"><button class="tab selected" id="loginTab">Sign in</button><button class="tab" id="registerTab">Create account</button></div>
+        <form id="authForm"><label>Email</label><input id="email" type="email" placeholder="you@example.com" required>
+          <label>Password</label><input id="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+          <button class="primary full" type="submit" id="authSubmit">Sign in</button>
+          <button class="google full" type="button" id="googleSignIn">Continue with Google</button>
+          <p class="muted" id="authMessage">Sign in to view your account and credits.</p>
+        </form>
+      </section>
+      <section class="builder" id="builder" hidden>
+        <div class="engine-row"><div><label for="engine">AI ENGINE</label><select id="engine"><option value="free">AURIX Free · Free plan</option><option value="pro">AURIX Pro · Premium</option></select></div><div class="plan-pill" id="planPill">FREE PLAN</div></div>
+        <label class="prompt-label" for="prompt">DESCRIBE YOUR ROBLOX GAME OR SCRIPT</label>
+        <textarea id="prompt" rows="5" placeholder="Example: Create a coin collection system with leaderstats, a coin pickup, and a leaderboard..."></textarea>
+        <div class="composer-bottom"><span class="muted">Review generated code before inserting it into Studio.</span><button class="primary" id="generate">✦ Generate <span id="costLabel">· 1 credit</span></button></div>
+        <div class="result" id="result" hidden><div class="result-head"><b>Generation result</b><button class="outline" id="copyResult">Copy</button></div><pre id="resultText"></pre></div>
+      </section>
+      <div class="feature-grid"><article><div class="feature-icon">⌘</div><b>Script Builder</b><p>Generate and explain Luau scripts.</p></article><article><div class="feature-icon">▦</div><b>Game Creator</b><p>Plan systems, mechanics and game loops.</p></article><article><div class="feature-icon">↗</div><b>Studio connection</b><p>Connect your Roblox Studio plugin in a later setup step.</p></article></div>
+      <footer>© 2026 AURIX AI STUDIO · Independent Roblox creation assistant</footer>
+    </section>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+</body></html>
