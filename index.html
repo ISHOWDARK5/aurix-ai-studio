@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#05050b">
+  <title>AURIX AI STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="ambient ambient-left"></div><div class="ambient ambient-right"></div>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="logo">A</span><span><b>AURIX</b><small>AI STUDIO</small></span></a>
+    <button class="new-chat" id="newChat">＋ New creation</button>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active">✧ AI Studio</button>
+    <button class="nav" id="pluginInfo">▣ Roblox Studio plugin <span class="soon">SOON</span></button>
+    <div class="side-note"><span class="spark">✦</span><b>Your ideas, upgraded.</b><p>Turn a simple prompt into your next creation.</p></div>
+    <div class="side-bottom"><div class="user-dot">A</div><div class="user-meta"><b id="sideUser">Guest</b><small id="sidePlan">Not signed in</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-brand" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="crumb">AURIX <span>/</span> AI Studio</div>
+      <div class="header-right">
+        <div class="credits"><span>◆</span><b id="creditCount">—</b> credits</div>
+        <button class="outline" id="signOut" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="hero">
+        <div class="eyebrow"><span>✦</span> NEXT-GEN AI FOR CREATORS</div>
+        <h1>Create anything<br><em>with AI.</em></h1>
+        <p>Turn your ideas into Roblox games, scripts and digital experiences.<br class="desktop-only"> Powered by the AI engine you choose.</p>
+      </div>
+
+      <section class="auth-card glass" id="authCard">
+        <div class="auth-heading"><span class="mini-icon">✦</span><div><h2>Welcome to AURIX</h2><p>Sign in to start creating with AI.</p></div></div>
+        <div class="auth-tabs"><button class="tab selected" id="loginTab">Sign in</button><button class="tab" id="registerTab">Create account</button></div>
+        <form id="authForm">
+          <label for="email">EMAIL</label><input id="email" type="email" placeholder="you@example.com" required>
+          <label for="password">PASSWORD</label><input id="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+          <button class="primary full" type="submit" id="authSubmit">Sign in <span>→</span></button>
+          <button class="google full" type="button" id="googleSignIn">Continue with Google</button>
+          <p class="muted" id="authMessage">Your account and credits stay linked to your sign-in.</p>
+        </form>
+      </section>
+
+      <section class="builder glass" id="builder" hidden>
+        <div class="builder-top"><div><span class="section-kicker">YOUR CREATIVE WORKSPACE</span><h2>What will you create?</h2></div><div class="plan-pill" id="planPill">AI READY</div></div>
+
+        <div class="engine-label">CHOOSE YOUR AI ENGINE</div>
+        <div class="engine-switcher" role="group" aria-label="AI engine">
+          <button class="engine-choice selected" type="button" data-engine="free"><span class="engine-symbol auto-symbol">✦</span><span><b>Auto</b><small>Best choice</small></span></button>
+          <button class="engine-choice" type="button" data-engine="free"><span class="engine-symbol gemini-symbol">✧</span><span><b>AURIX Free</b><small>1 credit</small></span></button>
+          <button class="engine-choice" type="button" data-engine="pro"><span class="engine-symbol pro-symbol">◈</span><span><b>AURIX Pro</b><small>5 credits</small></span></button>
+          <button class="engine-choice provider-locked" type="button" disabled title="Connect a provider in a future setup step"><span class="engine-symbol">G</span><span><b>Gemini</b><small>Not connected</small></span></button>
+          <button class="engine-choice provider-locked" type="button" disabled title="Connect a provider in a future setup step"><span class="engine-symbol">◎</span><span><b>GPT</b><small>Not connected</small></span></button>
+          <button class="engine-choice provider-locked" type="button" disabled title="Connect a provider in a future setup step"><span class="engine-symbol">✳</span><span><b>Claude</b><small>Not connected</small></span></button>
+        </div>
+        <input id="engine" type="hidden" value="free">
+
+        <label class="prompt-label" for="prompt">DESCRIBE WHAT YOU WANT TO BUILD</label>
+        <textarea id="prompt" rows="5" placeholder="Example: Create a Roblox simulator game with pets, coins, upgrades and a clean user interface..."></textarea>
+        <div class="composer-bottom">
+          <div class="mode-chip"><span>▣</span> Roblox creation</div>
+          <div class="composer-actions"><span class="credit-cost" id="costLabel">✦ 1 credit</span><button class="primary generate-btn" id="generate">Generate <span>→</span></button></div>
+        </div>
+        <p class="safety-note">Review generated scripts before using them in Roblox Studio.</p>
+        <div class="result" id="result" hidden><div class="result-head"><b>Generation result</b><button class="outline" id="copyResult">Copy</button></div><pre id="resultText"></pre></div>
+      </section>
+
+      <div class="feature-strip">
+        <div><span class="feature-symbol">ϟ</span><span><b>Fast generation</b><small>Turn prompts into ideas</small></span></div>
+        <i></i><div><span class="feature-symbol cyan">◇</span><span><b>Engine choices</b><small>Free and Pro modes</small></span></div>
+        <i></i><div><span class="feature-symbol violet">⌘</span><span><b>Made for creators</b><small>Roblox-focused tools</small></span></div>
+      </div>
+      <footer>© 2026 AURIX AI STUDIO · Built for creators</footer>
+    </section>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
